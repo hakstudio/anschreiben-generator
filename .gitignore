@@ -1,0 +1,7 @@
+config.json
+motivation.txt
+unterschrift.*
+*.pdf
+temp_*.html
+debug_*
+.DS_Store

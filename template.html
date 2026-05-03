@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Bewerbung Anschreiben</title>
+    <style>
+        /* ======= DIN 5008 Form B ======= */
+        @page {
+            size: A4;
+            /* margin: oben, rechts, unten, links */
+            margin: {{ PAGE_MARGIN_TOP }} {{ PAGE_MARGIN_RIGHT }} {{ PAGE_MARGIN_BOTTOM }} {{ PAGE_MARGIN_LEFT }};
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        body {
+            font-family: {{ FONT_FAMILY }};
+            font-size: {{ FONT_SIZE }}pt; 
+            color: #222;
+            line-height: 1.4;
+            margin: 0; padding: 0;
+            background: #fff;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ======= BRIEFKOPF CONTAINER ======= */
+        .briefkopf {
+            position: relative;
+            width: 100%;
+            height: auto;
+        }
+
+        /* ======= ABSENDERKOPF (SENDER) ======= */
+        .header {
+            width: 100%;
+            text-align: right;
+            font-size: 11pt;
+            color: #444;
+        }
+        .header-name {
+            font-size: 11pt;
+            font-weight: normal;
+            color: #222;
+            margin-bottom: 2mm;
+        }
+        .header-details {
+            line-height: 1.4;
+        }
+        .header-details strong { color: #1e3a5f; }
+
+        /* ======= ANSCHRIFTENFELD (RECIPIENT) ======= */
+        .anschriftenfeld {
+            width: 100%;
+            height: auto;
+            margin-top: {{ MARGIN_TOP_RECIPIENT }};
+        }
+        .empfaenger {
+            font-size: 11pt;
+            line-height: 1.4;
+        }
+
+        /* ======= ORT & DATUM ======= */
+        .datum {
+            text-align: right;
+            font-size: 11pt;
+            color: #222;
+            margin-top: {{ MARGIN_RECIPIENT_TO_DATE }};
+        }
+
+        /* ======= TEXTBEREICH ======= */
+        .content {
+            width: 100%;
+            margin-top: {{ MARGIN_DATE_TO_CONTENT }};
+        }
+
+        .betreff {
+            font-weight: 700;
+            font-size: 11pt;
+            color: #1a2a40;
+            margin-top: 0mm;
+            margin-bottom: 2.8em;
+        }
+
+        .anrede {
+            margin-bottom: 1.4em;
+        }
+
+        .text-body p {
+            margin: 0 0 1.4em 0;
+            text-align: left;
+            hyphens: auto;
+            line-height: 1.5;
+        }
+
+        .grussformel {
+            margin-top: 1.4em; /* Größerer Abstand vor dem Gruß */
+        }
+
+        /* ======= UNTERSCHRIFT ======= */
+        .signature-block {
+            margin-top: 4.2em;
+            margin-bottom: 2mm;
+            position: relative;
+        }
+        .signature-img {
+            mix-blend-mode: multiply;
+            display: block;
+        }
+        .signature-name {
+            font-size: 11pt;
+            margin-top: 1mm;
+        }
+
+        /* ======= ANLAGEN ======= */
+        .anlagen {
+            margin-top: 10mm;
+            font-size: 10.5pt;
+            page-break-inside: avoid;
+        }
+        .anlagen-title {
+            font-weight: bold;
+            margin-bottom: 1mm;
+        }
+        .anlagen-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .anlagen-list li {
+            margin-bottom: 0.5mm;
+        }
+    </style>
+</head>
+<body class="{{ FORCE_SINGLE_PAGE_CLASS }}">
+    <div class="briefkopf">
+        <!-- Absender (Oben Rechts) -->
+        <div class="header">
+            <div class="header-name">{{ SENDER_NAME }}</div>
+            <div class="header-details">
+                {{ SENDER_BLOCK }}
+            </div>
+        </div>
+
+        <!-- Empfängerfeld (Anschriftenpaket DIN 5008) -->
+        <div class="anschriftenfeld">
+            <!-- eigentliche Adresse -->
+            <div class="empfaenger">
+                {{ RECIPIENT_BLOCK }}
+            </div>
+        </div>
+
+        <!-- Datum -->
+        <div class="datum">
+            {{ DATE }}
+        </div>
+    </div>
+
+    <!-- Hauptinhalt (fließt bei Bedarf problemlos auf Seite 2 um) -->
+    <div class="content">
+        <div class="betreff">
+            {{ BETREFF }}
+        </div>
+        
+        <div class="anrede">
+            {{ ANREDE }}
+        </div>
+
+        <div class="text-body">
+            {{ TEXT_BODY }}
+        </div>
+
+        <div class="grussformel">
+            {{ GRUSS }}
+        </div>
+
+        <!-- Unterschrift -->
+        <div class="signature-block">
+            {{ SIGNATURE_IMG }}
+        </div>
+        <div class="signature-name">
+            {{ SENDER_NAME }}
+        </div>
+
+        <!-- Anlagen (ganz unten) -->
+        {{ ANLAGEN_BLOCK }}
+    </div>
+</body>
+</html>

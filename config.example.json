@@ -1,0 +1,44 @@
+{
+  "sender": {
+    "name": "Max Mustermann",
+    "street": "Musterstraße 123",
+    "city": "12345 Musterstadt",
+    "phone": "+49 152 12345678",
+    "email": "max.mustermann@example.com",
+    "linkedin": "linkedin.com/in/mustermann",
+    "github": "github.com/mustermann"
+  },
+  "recipient": {
+    "company": "Tech Company GmbH",
+    "contact_person": "Frau Anna Schmidt",
+    "street": "Innovationsallee 42",
+    "city": "80807 München"
+  },
+  "date": "15. Mai 2026",
+  "anlagen": [
+    "Lebenslauf",
+    "Zeugnisse",
+    "Projektportfolio"
+  ],
+  "font": {
+    "family": "\"Segoe UI\", Arial, Helvetica, sans-serif",
+    "size": 11
+  },
+  "settings": {
+    "din_form": "B",
+    "force_single_page": true,
+    "signature": {
+      "scale": 15
+    },
+    "layout": {
+      "debug_colors": false,
+      "page_margin_top": "45mm",
+      "page_margin_bottom": "20mm",
+      "page_margin_left": "25mm",
+      "page_margin_right": "20mm",
+      "margin_top_recipient": "4.2em",
+      "margin_recipient_to_date": "2.8em",
+      "margin_date_to_content": "2.8em"
+    }
+  }
+}
